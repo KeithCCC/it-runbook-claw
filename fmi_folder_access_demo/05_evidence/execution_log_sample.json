@@ -1,0 +1,16 @@
+{
+  "request_id": "SR-2026-000184",
+  "operator": "k.chen",
+  "executed_at": "2026-03-18T13:42:11+09:00",
+  "target_user": "UserA",
+  "target_path": "\\\\filesrv01\\DeptShare\\TargetFolder",
+  "granted_right": "Modify",
+  "mode": "assisted",
+  "dry_run": true,
+  "execute_result": "success",
+  "verify_result": "verified",
+  "evidence_links": [
+    "ticket://SR-2026-000184/comment/5",
+    "share://it-evidence/2026/03/SR-2026-000184.json"
+  ]
+}

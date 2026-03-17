@@ -1,0 +1,27 @@
+request_id: SR-2026-000184
+service_id: SVC-FILE-ACCESS-001
+service_name: 共有フォルダアクセス権付与
+requested_at: 2026-03-18T10:15:00+09:00
+requester:
+  name: Yamada Hanako
+  department: Corporate Planning
+  email: hanako.yamada@example.local
+subject_user:
+  sam_account_name: UserA
+  display_name: User A
+  department: Finance
+resource:
+  type: shared_folder
+  path: "\\\\filesrv01\\DeptShare\\TargetFolder"
+requested_access:
+  ntfs_right: Modify
+  inheritance: ContainerInherit,ObjectInherit
+business_reason: "月次業務で対象フォルダ内のファイル更新が必要なため"
+approval:
+  owner_name: Suzuki Kenta
+  owner_role: Folder Owner
+  owner_email: kenta.suzuki@example.local
+  approved_at: 2026-03-18T11:02:00+09:00
+risk_classification: standard
+execution_mode: assisted
+status: approved_for_fulfilment

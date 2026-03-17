@@ -1,0 +1,41 @@
+skill_id: SK-FILE-ACCESS-GRANT-001
+name: TargetFolder Access Grant Skill
+purpose: |
+  承認済みリクエストに基づき、対象ユーザへ共有フォルダの NTFS 権限を付与する。
+service_mapping:
+  service_id: SVC-FILE-ACCESS-001
+supported_resources:
+  - windows_file_server
+supported_actions:
+  - grant_ntfs_access
+inputs:
+  required:
+    - request_id
+    - subject_user.sam_account_name
+    - resource.path
+    - requested_access.ntfs_right
+  optional:
+    - requested_access.inheritance
+prechecks:
+  - AD 上に対象ユーザが存在する
+  - resource.path がホワイトリスト配下
+  - approval.owner_name / approved_at が存在する
+procedure_ref: ./procedure.md
+actions:
+  - id: ACT-FILE-ACCESS-GRANT-PS1
+    type: powershell
+    script: ./actions/grant_ntfs_access.ps1
+  - id: ACT-FILE-ACCESS-VERIFY-PS1
+    type: powershell
+    script: ./actions/verify_ntfs_access.ps1
+outputs:
+  - acl_change_applied
+  - verification_result
+  - execution_log
+error_policy:
+  stop_on_error: true
+  notify_on_failure: true
+audit:
+  retain_prompt_context: false
+  retain_execution_log: true
+  evidence_required: true

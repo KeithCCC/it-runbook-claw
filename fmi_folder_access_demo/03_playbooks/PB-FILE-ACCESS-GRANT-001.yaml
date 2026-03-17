@@ -1,0 +1,60 @@
+playbook_id: PB-FILE-ACCESS-GRANT-001
+name: Shared Folder Access Grant Fulfilment
+purpose: |
+  承認済みの共有フォルダアクセス権付与リクエストを、安全かつ監査可能な形で処理する。
+triggers:
+  - service_request_approved
+inputs:
+  - request_id
+  - subject_user.sam_account_name
+  - resource.path
+  - requested_access.ntfs_right
+  - approval
+preconditions:
+  - 承認が記録されていること
+  - 対象パスが許可対象サーバ配下であること
+  - 対象ユーザが Active Directory 上に存在すること
+flow:
+  - step_id: 10
+    name: リクエスト内容確認
+    type: manual_check
+    outcome: 入力値と承認記録の整合性を確認
+
+  - step_id: 20
+    name: 対象ユーザ存在確認
+    skill_ref: SK-AD-IDENTITY-VERIFY-001
+    outcome: samAccountName が AD 上で有効であることを確認
+
+  - step_id: 30
+    name: フォルダアクセス権付与
+    skill_ref: SK-FILE-ACCESS-GRANT-001
+    outcome: 指定ユーザに指定権限を付与
+
+  - step_id: 40
+    name: 権限検証
+    skill_ref: SK-FILE-ACCESS-VERIFY-001
+    outcome: ACL 上で付与結果を確認
+
+  - step_id: 50
+    name: チケット記録更新
+    type: manual_or_automated
+    outcome: 実施結果、実行者、時刻、証跡リンクを記録
+
+rollback:
+  available: true
+  rollback_skill_ref: SK-FILE-ACCESS-REMOVE-001
+logging:
+  required: true
+  fields:
+    - request_id
+    - operator
+    - executed_at
+    - target_user
+    - target_path
+    - granted_right
+    - verification_result
+controls:
+  - dry_run_before_execute
+  - operator_confirmation
+  - whitelist_path_validation
+  - audit_log_persist
