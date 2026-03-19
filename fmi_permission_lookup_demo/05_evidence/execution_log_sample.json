@@ -1,0 +1,22 @@
+{
+  "request_id": "SR-2026-000201",
+  "operator": "k.chen",
+  "executed_at": "2026-03-19T10:22:11+09:00",
+  "target_user": "UserA",
+  "target_path": "\\\\filesrv01\\DeptShare\\TargetFolder",
+  "permission_entries": [
+    {
+      "IdentityReference": "CONTOSO\\UserA",
+      "FileSystemRights": "ReadAndExecute, Synchronize",
+      "AccessControlType": "Allow",
+      "IsInherited": true
+    }
+  ],
+  "result_summary": "Found 1 ACL entry for UserA",
+  "mode": "assisted",
+  "execute_result": "success",
+  "evidence_links": [
+    "ticket://SR-2026-000201/comment/3",
+    "share://it-evidence/2026/03/SR-2026-000201.json"
+  ]
+}

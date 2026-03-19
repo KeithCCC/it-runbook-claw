@@ -1,0 +1,10 @@
+service_id: SVC-FILE-PERMISSION-READ-001
+service_name: 共有フォルダ権限情報取得
+description: 対象ユーザが指定共有フォルダに持つ権限情報を取得する
+required_inputs:
+  - subject_user.sam_account_name
+  - resource.path
+execution_mode: assisted
+playbook_id: PB-FILE-PERMISSION-LOOKUP-001
+skill_id: SK-FILE-PERMISSION-READ-001
+status: active

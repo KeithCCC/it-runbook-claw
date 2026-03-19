@@ -1,0 +1,52 @@
+playbook_id: PB-FILE-PERMISSION-LOOKUP-001
+name: Shared Folder Permission Lookup Fulfilment
+purpose: |
+  依頼された対象ユーザについて、指定共有フォルダの権限情報を安全かつ再現可能な形で取得する。
+triggers:
+  - service_request_created
+inputs:
+  - request_id
+  - subject_user.sam_account_name
+  - resource.path
+preconditions:
+  - 対象パスが存在すること
+  - 対象ユーザ識別子が指定されていること
+flow:
+  - step_id: 10
+    name: 依頼内容確認
+    type: manual_check
+    outcome: 入力値と依頼理由の整合性を確認
+
+  - step_id: 20
+    name: サービス定義参照確認
+    type: manual_check
+    outcome: SharePoint リストと Runbook DB に同一サービス定義が存在することを確認
+
+  - step_id: 30
+    name: 権限情報取得
+    skill_ref: SK-FILE-PERMISSION-READ-001
+    outcome: 指定ユーザの ACL 情報を取得
+
+  - step_id: 40
+    name: 結果要約作成
+    type: manual_or_automated
+    outcome: 取得した権限情報を問い合わせ回答用の形式へ整形
+
+  - step_id: 50
+    name: 実行ログ記録
+    type: manual_or_automated
+    outcome: 実行者、時刻、対象、結果要約、証跡リンクを保存
+logging:
+  required: true
+  fields:
+    - request_id
+    - operator
+    - executed_at
+    - target_user
+    - target_path
+    - permission_entries
+    - result_summary
+controls:
+  - read_only_execution
+  - path_exists_validation
+  - audit_log_persist

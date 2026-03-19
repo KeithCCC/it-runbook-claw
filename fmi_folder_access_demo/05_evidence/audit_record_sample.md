@@ -1,7 +1,7 @@
 # Audit Record Sample
 
 - Request ID: SR-2026-000184
-- Service: 共有フォルダアクセス権付与
+- Service: ???L?t?H???_?A?N?Z?X???t?^
 - Playbook: PB-FILE-ACCESS-GRANT-001
 - Skill: SK-FILE-ACCESS-GRANT-001
 - Operator: k.chen

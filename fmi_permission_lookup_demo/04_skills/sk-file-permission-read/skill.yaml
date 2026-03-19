@@ -1,0 +1,36 @@
+skill_id: SK-FILE-PERMISSION-READ-001
+name: Shared Folder Effective Permission Read Skill
+purpose: |
+  指定ユーザについて、共有フォルダ配下の実効権限を読み取り専用で分析し、継承断絶ポイントも記録する。
+service_mapping:
+  service_id: SVC-FILE-PERMISSION-READ-001
+supported_resources:
+  - windows_file_server
+supported_actions:
+  - analyze_effective_ntfs_access_tree
+inputs:
+  required:
+    - request_id
+    - subject_user.sam_account_name
+    - resource.path
+prechecks:
+  - resource.path が存在する
+  - subject_user.sam_account_name が空でない
+procedure_ref: ./procedure.md
+actions:
+  - id: ACT-FILE-PERMISSION-READ-PS1
+    type: powershell
+    script: ./actions/get_ntfs_access.ps1
+outputs:
+  - effective_access
+  - inheritance_breaks
+  - resolved_principals
+  - execution_log
+  - result_summary
+error_policy:
+  stop_on_error: true
+  notify_on_failure: true
+audit:
+  retain_prompt_context: false
+  retain_execution_log: true
+  evidence_required: true

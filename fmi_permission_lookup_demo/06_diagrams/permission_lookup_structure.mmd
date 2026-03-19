@@ -1,0 +1,28 @@
+graph TB
+
+L1["Phase 1<br/>Runbook DB / SharePoint Registration"]
+L2["Phase 2<br/>Permission Read Skill"]
+L3["Phase 3<br/>Agent Orchestration"]
+L4["Phase 4<br/>Validation"]
+L5["Phase 5<br/>Pilot Operation"]
+L6["Service<br/>Shared Folder Permission Read"]
+L7["Skill<br/>SK-FILE-PERMISSION-READ-001"]
+L8["Agent<br/>permission_lookup_orchestrator.ps1"]
+
+L1 --> L6
+L2 --> L7
+L3 --> L8
+L6 --> L7
+L8 --> L7
+L7 --> L4
+L4 --> L5
+
+classDef phase fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
+classDef service fill:#0f766e,stroke:#99f6e4,color:#ffffff
+classDef skill fill:#c2410c,stroke:#fdba74,color:#ffffff
+classDef agent fill:#7c3aed,stroke:#ddd6fe,color:#ffffff
+
+class L1,L2,L3,L4,L5 phase
+class L6 service
+class L7 skill
+class L8 agent

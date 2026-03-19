@@ -1,0 +1,18 @@
+request_id: SR-2026-000201
+service_id: SVC-FILE-PERMISSION-READ-001
+service_name: 共有フォルダ権限情報取得
+requested_at: 2026-03-19T09:30:00+09:00
+requester:
+  name: Yamada Hanako
+  department: Corporate Planning
+  email: hanako.yamada@example.local
+subject_user:
+  sam_account_name: UserA
+  display_name: User A
+  department: Finance
+resource:
+  type: shared_folder
+  path: "\\\\filesrv01\\DeptShare\\TargetFolder"
+business_reason: "月次業務の問い合わせ対応のため、現行権限を確認したい"
+execution_mode: assisted
+status: ready_for_lookup
